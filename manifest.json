@@ -1,0 +1,29 @@
+{
+    "manifest_version": 3,
+    "name": "Random Page Refresher",
+    "version": "1.0",
+    "description": "Automatically refreshes pages at random intervals between 3-7 minutes to avoid detection",
+    "permissions": [
+        "activeTab",
+        "storage",
+        "tabs",
+        "alarms"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Random Page Refresher"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ]
+}

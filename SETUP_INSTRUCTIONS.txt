@@ -1,0 +1,52 @@
+# Quick Setup Instructions
+
+## Step 1: Generate Icons
+1. Open `icon-generator.html` in your web browser
+2. Click "Generate Icons" 
+3. Download all three icon files (icon16.png, icon48.png, icon128.png)
+4. Save them in your extension folder
+
+## Step 2: Add Icons Back to Manifest
+Once you have the icon files, uncomment the icons section in manifest.json:
+
+```json
+{
+  "manifest_version": 3,
+  "name": "Random Page Refresher",
+  "version": "1.0",
+  "description": "Automatically refreshes pages at random intervals between 3-7 minutes to avoid detection",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Random Page Refresher"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
+```
+
+## Step 3: Install Extension
+1. Open Chrome and go to `chrome://extensions/`
+2. Enable "Developer mode"
+3. Click "Load unpacked"
+4. Select your extension folder
+5. The extension should now load without errors!
+
+## Alternative: Use Extension Without Icons
+The extension will work perfectly fine without icons - Chrome will just use a default icon. The icons are optional but recommended for a professional look.

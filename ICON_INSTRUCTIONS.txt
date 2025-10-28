@@ -1,0 +1,37 @@
+# Icon Placeholder Files
+
+Since I cannot create actual PNG image files, you'll need to create these icon files manually:
+
+## Required Icon Files:
+
+1. **icon16.png** - 16x16 pixels (toolbar icon)
+2. **icon48.png** - 48x48 pixels (extension management page)
+3. **icon128.png** - 128x128 pixels (Chrome Web Store)
+
+## Icon Design Suggestions:
+
+- Use a refresh/reload symbol (🔄) as the main element
+- Use a gradient background similar to the popup (blue to purple)
+- Keep it simple and recognizable at small sizes
+- Use contrasting colors for visibility
+
+## How to Create Icons:
+
+1. Use any image editor (GIMP, Photoshop, Canva, etc.)
+2. Create a square canvas with the required dimensions
+3. Add a refresh symbol in the center
+4. Use a gradient background (blue to purple)
+5. Save as PNG with transparency support
+
+## Alternative:
+
+You can also use online icon generators or find free refresh icons online and resize them to the required dimensions.
+
+## Quick Icon Creation:
+
+If you want to create them quickly, you can:
+1. Go to https://www.canva.com/
+2. Create a new design with the required dimensions
+3. Add a refresh symbol and gradient background
+4. Download as PNG
+5. Rename to the required filenames

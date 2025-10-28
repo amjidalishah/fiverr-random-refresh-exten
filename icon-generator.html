@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Icon Generator for Chrome Extension</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f0f0f0;
+      }
+      .icon-container {
+        display: inline-block;
+        margin: 10px;
+        text-align: center;
+      }
+      canvas {
+        border: 2px solid #333;
+        margin: 5px;
+      }
+      .download-btn {
+        background: #4caf50;
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .instructions {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="instructions">
+      <h1>Chrome Extension Icon Generator</h1>
+      <p>
+        This page will generate the required icon files for your Random Page
+        Refresher extension.
+      </p>
+      <p><strong>Instructions:</strong></p>
+      <ol>
+        <li>Click "Generate Icons" to create the icon canvases</li>
+        <li>Right-click on each icon and select "Save image as..."</li>
+        <li>Save them as: icon16.png, icon48.png, and icon128.png</li>
+        <li>Place these files in your extension folder</li>
+        <li>Uncomment the icons section in manifest.json</li>
+      </ol>
+    </div>
+
+    <button onclick="generateIcons()" class="download-btn">
+      Generate Icons
+    </button>
+
+    <div id="icons"></div>
+
+    <script>
+      function generateIcons() {
+        const sizes = [16, 48, 128];
+        const container = document.getElementById("icons");
+        container.innerHTML = "";
+
+        sizes.forEach((size) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+
+          // Create gradient background
+          const gradient = ctx.createLinearGradient(0, 0, size, size);
+          gradient.addColorStop(0, "#667eea");
+          gradient.addColorStop(1, "#764ba2");
+
+          // Fill background
+          ctx.fillStyle = gradient;
+          ctx.fillRect(0, 0, size, size);
+
+          // Draw refresh symbol
+          ctx.strokeStyle = "white";
+          ctx.lineWidth = Math.max(1, size / 16);
+          ctx.lineCap = "round";
+
+          const centerX = size / 2;
+          const centerY = size / 2;
+          const radius = size * 0.3;
+
+          // Draw circular arrow
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, radius, 0, Math.PI * 1.5);
+          ctx.stroke();
+
+          // Draw arrow head
+          const arrowSize = size * 0.08;
+          ctx.beginPath();
+          ctx.moveTo(centerX + radius * 0.7, centerY - radius * 0.7);
+          ctx.lineTo(
+            centerX + radius * 0.7 - arrowSize,
+            centerY - radius * 0.7 - arrowSize
+          );
+          ctx.moveTo(centerX + radius * 0.7, centerY - radius * 0.7);
+          ctx.lineTo(
+            centerX + radius * 0.7 + arrowSize,
+            centerY - radius * 0.7 - arrowSize
+          );
+          ctx.stroke();
+
+          // Create container for this icon
+          const iconDiv = document.createElement("div");
+          iconDiv.className = "icon-container";
+          iconDiv.innerHTML = `
+                    <div>icon${size}.png (${size}x${size})</div>
+                    <canvas width="${size}" height="${size}"></canvas>
+                    <br>
+                    <button onclick="downloadIcon(${size})" class="download-btn">Download icon${size}.png</button>
+                `;
+
+          // Copy the canvas content
+          const newCanvas = iconDiv.querySelector("canvas");
+          const newCtx = newCanvas.getContext("2d");
+          newCtx.drawImage(canvas, 0, 0);
+
+          container.appendChild(iconDiv);
+        });
+      }
+
+      function downloadIcon(size) {
+        const canvas = document.querySelector(`canvas[width="${size}"]`);
+        const link = document.createElement("a");
+        link.download = `icon${size}.png`;
+        link.href = canvas.toDataURL();
+        link.click();
+      }
+    </script>
+  </body>
+</html>
